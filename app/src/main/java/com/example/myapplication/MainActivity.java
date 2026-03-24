@@ -1,5 +1,6 @@
 package com.example.myapplication;
 
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.view.View;
@@ -31,6 +32,7 @@ public class MainActivity extends AppCompatActivity {
     CountDownTimer countDownTimer;
     int czas;
     boolean czyGraWTrakcie = false;
+    boolean czyBomba = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -75,10 +77,19 @@ public class MainActivity extends AppCompatActivity {
             japko.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    if (japko.getVisibility() == View.VISIBLE && czyGraWTrakcie){
-                        losujNowe();
-                        dodajPunkty();
+                    if (czyGraWTrakcie == true){
+                        if (japko.getTag() != "bomba" && japko.getTag() != "japko"){
+
+                        }
+                        else{
+                            if (japko.getTag() == "bomba"){
+                                odejmijPunkty();
+                            } else if (japko.getTag() == "japko") {
+                                dodajPunkty();
+                            }
+                        }
                     }
+                        losujNowe();
                 }
             });
         }
@@ -115,16 +126,29 @@ public class MainActivity extends AppCompatActivity {
     }
     public void ukryjWszystkie(){
         for (ImageView japko : japka) {
-            japko.setVisibility(View.INVISIBLE);
+            japko.setImageResource(R.drawable.ic_launcher_background);
+            japko.setTag("");
         }
     }
     public void losujNowe(){
         ukryjWszystkie();
         losowyIndex = random.nextInt(9);
-        japka.get(losowyIndex).setVisibility(View.VISIBLE);
+        czyBomba = random.nextBoolean();
+        if (czyBomba){
+            japka.get(losowyIndex).setImageResource(R.drawable.bomba);
+            japka.get(losowyIndex).setTag("bomba");
+        }
+        else {
+            japka.get(losowyIndex).setImageResource(R.drawable.japko);
+            japka.get(losowyIndex).setTag("japko");
+        }
     }
     public void dodajPunkty(){
         punkty++;
+        textViewPunkty.setText(""+punkty);
+    }
+    public void odejmijPunkty(){
+        punkty--;
         textViewPunkty.setText(""+punkty);
     }
     public void resetujPunkty(){
