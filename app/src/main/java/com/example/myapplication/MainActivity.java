@@ -86,26 +86,30 @@ public class MainActivity extends AppCompatActivity {
         buttonStart.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                resetujPunkty();
-                czyGraWTrakcie = true;
-                czas = Integer.parseInt(editTextCzas.getText().toString());
-                editTextCzas.setEnabled(false);
-                buttonStart.setEnabled(false);
-                countDownTimer = new CountDownTimer(czas*1000, 1000) {
-                    @Override
-                    public void onFinish() {
-                        editTextCzas.setEnabled(true);
-                        buttonStart.setEnabled(true);
-                        czyGraWTrakcie = false;
-                        ukryjWszystkie();
-                    }
+                if (!editTextCzas.getText().toString().isEmpty()){
+                    czas = Integer.parseInt(editTextCzas.getText().toString());
+                    if (czas > 0){
+                        resetujPunkty();
+                        czyGraWTrakcie = true;
+                        editTextCzas.setEnabled(false);
+                        buttonStart.setEnabled(false);
+                        countDownTimer = new CountDownTimer(czas*1000, 1000) {
+                            @Override
+                            public void onFinish() {
+                                editTextCzas.setEnabled(true);
+                                buttonStart.setEnabled(true);
+                                czyGraWTrakcie = false;
+                                ukryjWszystkie();
+                            }
 
-                    @Override
-                    public void onTick(long l) {
-                        editTextCzas.setText(String.valueOf(l/1000));
+                            @Override
+                            public void onTick(long l) {
+                                editTextCzas.setText(String.valueOf(l/1000));
+                            }
+                        }.start();
+                        losujNowe();
                     }
-                }.start();
-                losujNowe();
+                }
             }
         });
     }
